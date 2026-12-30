@@ -46,6 +46,7 @@ def main():
     mode.add_argument("--no-browser", action="store_true")
     parser.add_argument("--mcp-config", action="store_true")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--backup", action="store_true", help="save a copy of all Atlas data now")
     args = parser.parse_args()
     requirements()
     if args.desktop:
@@ -61,7 +62,14 @@ def main():
         smoke.check()
         return
     import serve
+    import backup
     import projects
+    if args.backup:
+        result = backup.create()
+        print(f"Saved {', '.join(result['saved'])} to {result['path']}")
+        if result["failed"]:
+            raise SystemExit("Could not back up: " + ", ".join(result["failed"]))
+        return
     projects.select_project("demo")
     url = f"http://{serve.HOST}:{serve.PORT}/"
     try:
@@ -72,6 +80,7 @@ def main():
             return
         raise SystemExit(f"Cannot open {url} ({failure}). Check for another running copy of Atlas.")
     with server:
+        threading.Thread(target=backup.run_daily, daemon=True).start()
         print(f"Atlas is ready at {url}  |  Press Ctrl+C to stop.", flush=True)
         if args.desktop_service:
             threading.Thread(target=stop_on_eof, args=(server,), daemon=True).start()

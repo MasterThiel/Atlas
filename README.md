@@ -102,4 +102,4 @@ Both screenshot projects are fictional.
 
 All modes use Python 3.11+ and a local SQLite journal. The Rust Windows app and Swift Mac app display the same React dashboard. You can run the browser and MCP without either desktop toolchain.
 
-[Desktop setup](docs/guide.md#desktop-app) · [Project registration](docs/guide.md#use-your-own-project) · [Tests and builds](docs/guide.md#verify-or-rebuild)
+[Desktop setup](docs/guide.md#desktop-app) · [Project registration](docs/guide.md#use-your-own-project) · [Stuck tasks](docs/guide.md#release-a-stuck-task) · [Backups](docs/guide.md#backups) · [Tests and builds](docs/guide.md#verify-or-rebuild)
