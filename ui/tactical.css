@@ -6,7 +6,7 @@ html[data-theme=tactical]{
   --t-bg:#030406; --t-panel:#0a0d11; --t-panel2:#101317; --t-hover:#151a20;
   --t-line:#1d2229; --t-line2:#2f343a; --t-line3:#4a5058;
   --t-text:#f4f6f8; --t-text2:#d6dbe1; --t-text3:#aab2bc;
-  --t-amber:#ffc46b; --t-amber-line:#ffc46b73; --t-amber-bg:#ffc46b14; --t-amber-hi:#ffc46b2b; --t-red:#ff3b3b; --t-blue:#4fa8d8;
+  --t-amber:#ffc46b; --t-amber-line:#ffc46b; --t-amber-bg:#ffc46b14; --t-amber-hi:#ffc46b2b; --t-red:#ff3b3b; --t-blue:#4fa8d8;
   --t-ui:'Bahnschrift','Segoe UI',system-ui,sans-serif; --t-body:'Inter Variable','Segoe UI',system-ui,sans-serif; --t-mono:'Cascadia Mono',Consolas,monospace;
   color-scheme:dark;
 }
@@ -92,7 +92,7 @@ html[data-theme=tactical] .shell.plain :is(.workSheet,.passNote,.peek,article,.b
   background:var(--t-panel)!important;border:1px solid var(--t-amber-line)!important;border-radius:0!important;box-shadow:none!important;color:var(--t-text2)}
 html[data-theme=tactical] .shell.plain :is(.workSheet,.passNote,section.recent,section.stats,section.bars,.studyRecord):before{display:none!important}
 html[data-theme=tactical] .shell.plain :is(.workSheet,.passNote,section.recent,section.stats,section.bars,.studyRecord){position:relative}
-html[data-theme=tactical] .shell.plain :is(.workSheet,article):hover{border-color:var(--t-amber)!important;background:var(--t-panel2)!important}
+html[data-theme=tactical] .shell.plain :is(.workSheet,article):hover{border-color:var(--t-amber)!important;background:#161a14!important}
 html[data-theme=tactical] .shell.plain :is(.workSheet,.passNote,.peek,article):after{display:none!important}
 html[data-theme=tactical] .shell.plain .workSheet strong{color:var(--t-text);font-family:var(--t-ui)!important;letter-spacing:.06em;font-weight:500}
 html[data-theme=tactical] .shell.plain .workSheet .top code{color:var(--t-text3)}
