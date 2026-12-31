@@ -12,7 +12,7 @@ html[data-theme=tactical]{
 }
 /* the app's own palette variables, re-pointed */
 html[data-theme=tactical] .shell{--paper:var(--t-panel);--ink:var(--t-text);--quiet:var(--t-text3);--line:var(--t-line);--lilac:var(--t-amber-bg);--pen:var(--t-amber);--shade:#000;
-  font-family:var(--t-body);color:var(--t-text);background:var(--t-bg)}
+  font-family:var(--t-body);color:var(--t-text);background:transparent;position:relative;z-index:1}
 html[data-theme=tactical],html[data-theme=tactical] body{background:var(--t-bg);color:var(--t-text)}
 html[data-theme=tactical] #atlasStartup{background:var(--t-bg);color:var(--t-text)}
 
@@ -29,8 +29,7 @@ html[data-theme=tactical] *{scrollbar-color:var(--t-line3) var(--t-bg);scrollbar
 
 /* ── field: black, with a faint engineering grid ───────────────────── */
 html[data-theme=tactical] .shell.plain .workspace,
-html[data-theme=tactical] .shell.plain .workspace .surface{background-color:var(--t-bg)!important;
-  background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px)!important;background-size:40px 40px!important}
+html[data-theme=tactical] .shell.plain .workspace .surface{background:transparent!important}
 
 /* ── sidebar: nav as tracked caps, amber rule on the current page ──── */
 html[data-theme=tactical] .shell.plain>nav{background:var(--t-bg)!important;border-right:1px solid var(--t-line)!important}
@@ -51,7 +50,7 @@ html[data-theme=tactical] .shell.plain>nav .pickerButton{border:1px solid var(--
 html[data-theme=tactical] .shell.plain>nav footer{border-top:1px solid var(--t-line)}
 
 /* ── top bar ───────────────────────────────────────────────────────── */
-html[data-theme=tactical] .shell.plain .workspace>header{background:var(--t-bg)!important;border-bottom:1px solid var(--t-line)!important}
+html[data-theme=tactical] .shell.plain .workspace>header{background:transparent!important;border-bottom:1px solid var(--t-line)!important}
 html[data-theme=tactical] .shell.plain .workspace>header .pageTitle{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-family:var(--t-ui)!important;color:var(--t-text)!important}
 html[data-theme=tactical] .shell.plain .workspace>header button{background:transparent!important;border:1px solid transparent!important;border-radius:0!important;color:var(--t-text2)!important;box-shadow:none!important}
 html[data-theme=tactical] .shell.plain .workspace>header button:not(:disabled):hover{border-color:var(--t-line3)!important;color:var(--t-text)!important}
@@ -177,3 +176,8 @@ html[data-theme=tactical] .shell.plain .workspace>header .readScale button{borde
 html[data-theme=tactical] .shell.plain .workspace>header .commandTrigger kbd{border-radius:999px!important}
 html[data-theme=tactical] .shell.plain .workspace>header :is(.commandTrigger,.readScale,.notificationBell):hover{border-color:var(--t-amber)!important}
 html[data-theme=tactical] .shell.plain .workspace>header .readScale button:hover{background:var(--t-hover)!important;border:0!important}
+
+/* ── topographic backdrop (topo.jsx): behind everything, never intercepts input ─ */
+html[data-theme=tactical] .topoBackdrop{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+/* page containers are see-through so the backdrop shows; cards/panels inside them stay solid */
+html[data-theme=tactical] .shell.plain .workspace main{background:transparent!important}
