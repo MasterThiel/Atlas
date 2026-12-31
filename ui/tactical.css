@@ -88,7 +88,7 @@ html[data-theme=tactical] .pill.dropped{--c:#838c97}html[data-theme=tactical] .p
 html[data-theme=tactical] .stats button i{border-radius:0!important}
 
 /* ── panels: black, hairline, square; one small amber tick in the corner ─ */
-html[data-theme=tactical] .shell.plain :is(.workSheet,.passNote,.peek,article,.briefRows>div,.checkpoints,.papertext,section.recent,section.stats,section.bars,.studyRecord,.studyList,.studyEmpty,.notebook .row,.logBand,.ownerFeedback,.revisionPeek){
+html[data-theme=tactical] .shell.plain :is(.workSheet,.passNote,.peek,article,.briefRows>div,.checkpoints,.papertext,section.recent,section.stats,section.bars,.studyRecord,.studyList,.studyEmpty,.logBand,.ownerFeedback,.revisionPeek){
   background:var(--t-panel)!important;border:1px solid var(--t-amber-line)!important;border-radius:0!important;box-shadow:none!important;color:var(--t-text2)}
 html[data-theme=tactical] .shell.plain :is(.workSheet,.passNote,section.recent,section.stats,section.bars,.studyRecord):before{display:none!important}
 html[data-theme=tactical] .shell.plain :is(.workSheet,.passNote,section.recent,section.stats,section.bars,.studyRecord){position:relative}
@@ -97,7 +97,7 @@ html[data-theme=tactical] .shell.plain :is(.workSheet,.passNote,.peek,article):a
 html[data-theme=tactical] .shell.plain .workSheet strong{color:var(--t-text);font-family:var(--t-ui)!important;letter-spacing:.06em;font-weight:500}
 html[data-theme=tactical] .shell.plain .workSheet .top code{color:var(--t-text3)}
 html[data-theme=tactical] .shell.plain .reportTitle{background:transparent!important;border:0!important}
-html[data-theme=tactical] .shell.plain :is(.checkpoints,.briefRows)>div,html[data-theme=tactical] .shell.plain .briefRows h3{background:transparent!important}
+html[data-theme=tactical] .shell.plain .checkpoints>div,html[data-theme=tactical] .shell.plain .briefRows h3{background:transparent!important}
 html[data-theme=tactical] .shell.plain .bars i,html[data-theme=tactical] .shell.plain .bars button i{border-radius:0!important}
 html[data-theme=tactical] .shell.plain hr,html[data-theme=tactical] .shell.plain :is(.dependencyRule,.startRule){border-color:var(--t-line)!important;background:var(--t-line)}
 
@@ -200,3 +200,30 @@ html[data-theme=tactical] .shell.plain .stats button i{width:9px!important;heigh
 html[data-theme=tactical] .shell.plain .bars i{opacity:.95}
 html[data-theme=tactical] .shell.plain .atlasSheet :is(.settingsDefault,.settingsOverrides){border:1px solid var(--t-amber-line)!important;border-radius:0!important}
 html[data-theme=tactical] .atlasSheet :is(.settingsDefault,.settingsOverrides){border:1px solid var(--t-amber-line)!important;border-radius:0!important}
+
+/* ── History: rows and search get real padding, no nested amber boxes ─ */
+html[data-theme=tactical] .shell.plain .notebook button.row{background:transparent!important;border:1px solid var(--t-line2)!important;border-radius:0!important;padding:9px 14px!important;color:var(--t-text)!important;box-shadow:none!important}
+html[data-theme=tactical] .shell.plain .notebook button.row:hover{border-color:var(--t-amber)!important;background:var(--t-amber-bg)!important}
+html[data-theme=tactical] .shell.plain :is(div,label):has(>svg+input)>input{border:0!important;background:transparent!important;padding:2px 10px!important;outline:0}
+html[data-theme=tactical] .shell.plain :is(div,label):has(>svg+input){padding:8px 14px!important;border:1px solid var(--t-line2)!important;border-radius:0!important;background:var(--t-panel)!important}
+html[data-theme=tactical] .shell.plain :is(div,label):has(>svg+input):focus-within{border-color:var(--t-amber)!important}
+html[data-theme=tactical] .shell.plain :is(.pickerButton,.extraFilters){padding:8px 14px!important}
+html[data-theme=tactical] .shell.plain .logSheet{padding:24px!important}
+
+/* ── chamfered frames: cut corners (top-right + bottom-left) with a fine inner line ─ */
+html[data-theme=tactical] .shell.plain :is(.workSheet,.passNote,.peek,article,section.recent,section.stats,section.bars,.papertext,.studyRecord,.studyList,.studyEmpty,.logBand,.checkpoints,.briefRows>div,.ownerFeedback,.revisionPeek){
+  border-radius:16px!important;corner-shape:square bevel square bevel;
+  box-shadow:inset 0 0 0 5px var(--t-panel),inset 0 0 0 6px #ffc46b2e!important}
+html[data-theme=tactical] .shell.plain :is(.workSheet,article):hover{box-shadow:inset 0 0 0 5px #161a14,inset 0 0 0 6px #ffc46b55!important}
+html[data-theme=tactical] .shell.plain .reportTitle button,html[data-theme=tactical] .shell.plain .taskActionPrimary:not(.danger){border-radius:10px!important;corner-shape:square bevel square bevel}
+html[data-theme=tactical] dialog.atlasSheet{border-radius:18px!important;corner-shape:square bevel square bevel}
+html[data-theme=tactical] .atlasSheet :is(.settingsDefault,.settingsOverrides){border-radius:12px!important;corner-shape:square bevel square bevel}
+
+/* ── Whiteboard: slim toolbar + one-row icon key (takes ~half the height) ─ */
+html[data-theme=tactical] .shell.plain .workspace .mapbar{min-height:0!important;height:auto!important;padding:3px 10px!important;gap:2px!important;font-size:10.5px!important}
+html[data-theme=tactical] .shell.plain .workspace .mapbar button{padding:5px 10px!important;min-height:0!important;height:28px;font-size:10.5px!important;letter-spacing:.12em;gap:6px}
+html[data-theme=tactical] .shell.plain .workspace .mapbar button svg{width:14px;height:14px}
+html[data-theme=tactical] .shell.plain .workspace .keyStrip{flex-wrap:nowrap!important;gap:0 16px!important;padding:5px 12px!important;min-height:0!important;justify-content:center;overflow:hidden;font-size:0!important;line-height:1}
+html[data-theme=tactical] .shell.plain .workspace .keyStrip span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:0!important}
+html[data-theme=tactical] .shell.plain .workspace .keyStrip svg{width:12px!important;height:12px!important;padding:2px;box-sizing:content-box}
+html[data-theme=tactical] .shell.plain .workspace .keyStrip b{font-size:10px!important;letter-spacing:.1em}
