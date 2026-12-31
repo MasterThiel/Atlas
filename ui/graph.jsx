@@ -3,6 +3,9 @@ import {CompletionBadge} from './completion'
 import {TriangleAlert,Check,Zap,OctagonMinus,CalendarClock,ClipboardCheck,Hourglass,Pause,FlaskConical,Trash2,ArrowLeftRight} from 'lucide-react'
 import React from 'react'
 import {Boxes,MountainSnow,ArchiveRestore,MapPin,PackageCheck,Gamepad2,FolderGit2,CornerDownRight,ArrowRight,ChevronRight,FileBox,Route,Footprints,Car,MapPinned,Flag,DoorOpen,CloudSun,VectorSquare,Waypoints,Users,ChartSpline,Files,ShieldCheck,DatabaseBackup,Layers3} from 'lucide-react'
+// Tactical theme: bright status inks that read on black (keys are the standard inks above).
+const tacticalInk={'#ebeff4':'#161b21','#f6c659':'#ffc46b','#a2b3ce':'#8f9bb0','#4c64ed':'#5b8cff','#8bb8b9':'#6fb3b0','#418ba8':'#3fb6e8','#a8680d':'#e08a2e','#9042b5':'#b983e0','#db583c':'#ff4b4b','#158667':'#38d39a','#93959c':'#6d747e','#777fa8':'#8d93c4','#a988c7':'#a98bd0'}
+export const ink=c=>document.documentElement.dataset.theme==='tactical'?tacticalInk[c]||c:c
 export const areas={}
 // Shared labels, colors and symbols for every task view.
 const statusInfo={
@@ -26,12 +29,12 @@ export function Pill({task:t,db}){
  const state=stateOf(t,db),[Icon,background]=badges[state]
  return <span className={'pill '+state} style={{background,color:'#12161c',border:'none'}}><Icon size={15} strokeWidth={2}/>{state==='waiting'&&(!t.description||!t.next)?'Needs brief':meta[state]?.[0]||'Prereqs'}{state==='done'&&<CompletionBadge id={t.id}/>}</span>}
 export function Stats({tasks,filter}){
-const db=Object.fromEntries(tasks.map(t=>[t.id,t]));let at=0;const rows=Object.entries(meta).map(([k,[name,color]])=>{let n=tasks.filter(t=>stateOf(t,db)===k).length,s=at;at+=n*100/Math.max(1,tasks.length);return {k,name,color,n,s,end:at}})
+const db=Object.fromEntries(tasks.map(t=>[t.id,t]));let at=0;const rows=Object.entries(meta).map(([k,[name,c0]])=>{const color=ink(c0);let n=tasks.filter(t=>stateOf(t,db)===k).length,s=at;at+=n*100/Math.max(1,tasks.length);return {k,name,color,n,s,end:at}})
 return <section className="stats"><h3>Task status</h3><div className="flex"><div className="donut"><Ring rows={rows}/><div><strong>{tasks.length}</strong>tasks</div></div><div style={{flex:1}}>{rows.map(r=><button key={r.k} onClick={()=>filter(r.k)}><i style={{background:r.color}}/>{r.name}<b>{r.n}</b></button>)}</div></div></section>
 }
 export function AreaBars({tasks,choose}){
 const db=Object.fromEntries(tasks.map(t=>[t.id,t]));const a=[...new Set(tasks.map(t=>t.area))],max=Math.max(...a.map(k=>tasks.filter(t=>t.area===k).length))
-return <section className="bars"><h3>Work by department</h3>{a.map(k=>{let arr=tasks.filter(t=>t.area===k);return <button key={k} onClick={()=>choose(k)}><span>{areas[k]?.[1]||k.replace(/^\d+\s+/, '')}</span><div>{Object.keys(meta).map(s=><i key={s} style={{background:meta[s][1],width:100*arr.filter(t=>stateOf(t,db)===s).length/max+'%'}}/>)}</div><b>{arr.length}</b></button>})}</section>
+return <section className="bars"><h3>Work by department</h3>{a.map(k=>{let arr=tasks.filter(t=>t.area===k);return <button key={k} onClick={()=>choose(k)}><span>{areas[k]?.[1]||k.replace(/^\d+\s+/, '')}</span><div>{Object.keys(meta).map(s=><i key={s} style={{background:ink(meta[s][1]),width:100*arr.filter(t=>stateOf(t,db)===s).length/max+'%'}}/>)}</div><b>{arr.length}</b></button>})}</section>
 }
 
 
@@ -48,7 +51,7 @@ return <section className="bars"><h3>Work by department</h3>{a.map(k=>{let arr=t
 // Wobble only the radii. Angular spans and bar lengths still encode the counts.
 function Ring({rows}){
  if(React.useContext(Appearance)==='plain')return <svg aria-hidden="true" viewBox="0 0 120 120" fill="none">
- <circle cx="60" cy="60" r="47" stroke="#ebeff4" strokeWidth="15"/>
+ <circle cx="60" cy="60" r="47" stroke={ink('#ebeff4')} strokeWidth="15"/>
  {rows.filter(r=>r.n).map(r=><circle key={r.k} cx="60" cy="60" r="47" transform="rotate(-90 60 60)" pathLength="100" stroke={r.color} strokeWidth="15" strokeDasharray={(r.end-r.s)+' 100'} strokeDashoffset={-r.s}/>)}
  </svg>
  const point=(turn,r)=>{
