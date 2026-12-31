@@ -163,8 +163,20 @@ html[data-theme=tactical] .atlasSheet :is(.resetPrefs,.reloadPreference,.notific
 html[data-theme=tactical] .atlasSheet .taskActionPrimary:not(.danger){background:var(--t-amber-bg)!important;border-color:var(--t-amber)!important;color:var(--t-amber)!important}
 html[data-theme=tactical] .atlasSheet :is(h3){text-transform:uppercase}
 
-/* pastel kind badges (history, notifications) -> dark tinted */
-html[data-theme=tactical] .eventKind i,html[data-theme=tactical] .logKind :is(i,.kindMark){filter:invert(1) hue-rotate(180deg) saturate(1.1);border-radius:0!important}
+/* kind badges (History Update/Note/...): outlined, bright ink per kind instead of dark pastel squares */
+html[data-theme=tactical] .eventKind i{--k:#8493a8;background:transparent!important;color:var(--k)!important;border:1px solid var(--k);border-radius:0!important;filter:none!important;width:22px;height:22px;display:inline-grid;place-items:center}
+html[data-theme=tactical] .eventKind i svg{color:var(--k)!important;stroke:var(--k)!important}
+html[data-theme=tactical] .eventKind[data-kind=Update] i,html[data-theme=tactical] .eventKind[data-kind=Edit] i{--k:#5b93d6}
+html[data-theme=tactical] .eventKind[data-kind=Note] i,html[data-theme=tactical] .eventKind[data-kind=Permission] i,html[data-theme=tactical] .eventKind[data-kind=Suggestion] i{--k:#cfa65a}
+html[data-theme=tactical] .eventKind[data-kind=Contribution] i,html[data-theme=tactical] .eventKind[data-kind=Claim] i,html[data-theme=tactical] .eventKind[data-kind=Created] i{--k:#52ad86}
+html[data-theme=tactical] .eventKind[data-kind=Deleted] i,html[data-theme=tactical] .eventKind[data-kind=Revert] i{--k:#d0625a}
+html[data-theme=tactical] .eventKind[data-kind=Handoff] i{--k:#8493a8}
+html[data-theme=tactical] .eventKind[data-kind="Build sequence"] i{--k:#9b8bcc}
+html[data-theme=tactical] .eventKind[data-kind=Review] i{--k:#c48a45}
+html[data-theme=tactical] .eventKind[data-kind=Hierarchy] i{--k:#62a6ad}
+/* notification type icons (settings + inbox) */
+html[data-theme=tactical] .notificationKindIcon{background:transparent!important;color:var(--t-amber)!important;border:1px solid var(--t-amber-line);border-radius:0!important}
+html[data-theme=tactical] .notificationKindIcon svg{color:var(--t-amber)!important;stroke:var(--t-amber)!important}
 html[data-theme=tactical] .logKind,html[data-theme=tactical] .eventKind{color:var(--t-text)!important}
 
 /* ── stencil face for titles (Milprocura brand font, local only; falls back to DIN-style) ─ */
@@ -223,7 +235,17 @@ html[data-theme=tactical] .atlasSheet :is(.settingsDefault,.settingsOverrides){b
 html[data-theme=tactical] .shell.plain .workspace .mapbar{min-height:0!important;height:auto!important;padding:3px 10px!important;gap:2px!important;font-size:10.5px!important}
 html[data-theme=tactical] .shell.plain .workspace .mapbar button{padding:5px 10px!important;min-height:0!important;height:28px;font-size:10.5px!important;letter-spacing:.12em;gap:6px}
 html[data-theme=tactical] .shell.plain .workspace .mapbar button svg{width:14px;height:14px}
-html[data-theme=tactical] .shell.plain .workspace .keyStrip{flex-wrap:nowrap!important;gap:0 16px!important;padding:5px 12px!important;min-height:0!important;justify-content:center;overflow:hidden;font-size:0!important;line-height:1}
+html[data-theme=tactical] .shell.plain .workspace .keyStrip{flex-wrap:wrap!important;gap:4px 14px!important;padding:5px 12px!important;min-height:0!important;justify-content:center;overflow:visible;font-size:0!important;line-height:1}
 html[data-theme=tactical] .shell.plain .workspace .keyStrip span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:0!important}
 html[data-theme=tactical] .shell.plain .workspace .keyStrip svg{width:12px!important;height:12px!important;padding:2px;box-sizing:content-box}
 html[data-theme=tactical] .shell.plain .workspace .keyStrip b{font-size:10px!important;letter-spacing:.1em}
+
+/* sidebar project picker: never cut the project name */
+html[data-theme=tactical] .shell.plain>nav .pickerButton{letter-spacing:.06em!important;font-size:10.5px!important;padding:8px 10px!important;gap:6px}
+html[data-theme=tactical] .shell.plain>nav .pickerButton span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* narrow windows: tighter toolbar and key so nothing clips */
+@media(max-width:1100px){
+ html[data-theme=tactical] .shell.plain .workspace .mapbar{flex-wrap:wrap}
+ html[data-theme=tactical] .shell.plain .workspace .keyStrip{gap:4px 10px!important}
+ html[data-theme=tactical] .shell.plain .workspace .keyStrip b{letter-spacing:.06em}
+}
