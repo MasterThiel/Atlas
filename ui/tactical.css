@@ -1,4 +1,4 @@
-/* ATLAS TACTICAL: hand-designed theme, Milprocura-style.
+/* ATLAS TACTICAL: hand-designed theme.
    Black field, hairlines, tracked-caps labels, square outlined buttons, amber as the one accent.
    Layered on tactical-auto.css (generated colour remap). Active via html[data-theme=tactical].
    Layout is untouched: colour, type, borders and controls only. */
@@ -8,6 +8,20 @@ html[data-theme=tactical]{
   --t-text:#f4f6f8; --t-text2:#d6dbe1; --t-text3:#aab2bc;
   --t-amber:#ffc46b; --t-amber-line:#ffc46b; --t-amber-bg:#ffc46b14; --t-amber-hi:#ffc46b2b; --t-red:#ff3b3b; --t-blue:#4fa8d8;
   --t-ui:'Bahnschrift','Segoe UI',system-ui,sans-serif; --t-body:'Inter Variable','Segoe UI',system-ui,sans-serif; --t-mono:'Cascadia Mono',Consolas,monospace;
+  --chart-width:11;
+  --chart-ebeff4:#141a21;
+  --chart-f6c659:#cfa65a;
+  --chart-a2b3ce:#8493a8;
+  --chart-4c64ed:#5b93d6;
+  --chart-8bb8b9:#62a6ad;
+  --chart-418ba8:#4aa8c4;
+  --chart-a8680d:#c48a45;
+  --chart-9042b5:#9b8bcc;
+  --chart-db583c:#d0625a;
+  --chart-158667:#52ad86;
+  --chart-93959c:#838c97;
+  --chart-777fa8:#8a92b8;
+  --chart-a988c7:#a095b8;
   color-scheme:dark;
 }
 /* the app's own palette variables, re-pointed */
@@ -60,7 +74,7 @@ html[data-theme=tactical] .shell.plain .workspace>header .readScale button{borde
 html[data-theme=tactical] .shell.plain .readScale b{color:var(--t-text)!important;font-size:11px}
 html[data-theme=tactical] .shell.plain .commandTrigger kbd{background:transparent!important;border:1px solid var(--t-line2)!important;border-radius:0;color:var(--t-text3)!important}
 
-/* ── buttons: square, outlined, tracked caps (Milprocura nav/CTA style) ─ */
+/* ── buttons: square, outlined, tracked caps  ─ */
 html[data-theme=tactical] .shell.plain :is(.filters button,.noteActions button,.markRead,.pickerButton:not(.projectPicker),.editToggle,.journalTools button,.notificationMarkAll,.notificationPanelToolbar button,.taskActionFooter button,.deleteActions button){
   background:transparent!important;border:1px solid var(--t-line2)!important;border-radius:0!important;box-shadow:none!important;
   color:var(--t-text2)!important;font:600 11px/1.2 var(--t-ui)!important;letter-spacing:.12em;text-transform:uppercase;transition:border-color .12s,color .12s,background .12s}
@@ -179,8 +193,8 @@ html[data-theme=tactical] .notificationKindIcon{background:transparent!important
 html[data-theme=tactical] .notificationKindIcon svg{color:var(--t-amber)!important;stroke:var(--t-amber)!important}
 html[data-theme=tactical] .logKind,html[data-theme=tactical] .eventKind{color:var(--t-text)!important}
 
-/* ── stencil face for titles (Milprocura brand font, local only; falls back to DIN-style) ─ */
-html[data-theme=tactical]{--t-title:'Milprocura Stencil','Bahnschrift','Segoe UI',sans-serif}
+/* Use installed display fonts for titles. */
+html[data-theme=tactical]{--t-title:'Bahnschrift','Segoe UI',sans-serif}
 html[data-theme=tactical] .shell.plain :is(h1,h2,.logo,.reportTitle h1,.passNote strong,.workSheet strong,section h3,.empty h2,.studyHeading h1){font-family:var(--t-title)!important;font-weight:400!important}
 html[data-theme=tactical] .shell.plain :is(h1,h2){letter-spacing:.06em}
 html[data-theme=tactical] .shell.plain>nav .logo{letter-spacing:.14em;font-size:17px}

@@ -10,6 +10,3 @@ ui/dist/pointer-*.txt
 Atlas.app/
 .atlas-build-*/
 desktop/Atlas.exe
-
-# local-only brand font (not for the public fork)
-ui/dist/MilprocuraStencil.*

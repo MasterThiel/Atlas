@@ -52,11 +52,27 @@ function strokePath(c,e){
 // Tactical theme: the canvas draws with hard-coded ink, so remap it (light<->dark) when painting.
 const toneCache=new Map()
 function tone(color,kind='fg'){
- if(!color||color==='transparent'||document.documentElement.dataset.theme!=='tactical')return color
+ if(!color||color==='transparent'||typeof document==='undefined'||document.documentElement.dataset.theme!=='tactical')return color
  const key=kind+color;let out=toneCache.get(key);if(out)return out
- let r,g,b,a='';const m=/^#([0-9a-f]{3,8})$/i.exec(color)
- if(m){let v=m[1];if(v.length<6)v=[...v].map(x=>x+x).join('');r=parseInt(v.slice(0,2),16);g=parseInt(v.slice(2,4),16);b=parseInt(v.slice(4,6),16);a=v.slice(6,8)}
- else{const q=/rgba?\(([^)]+)\)/.exec(color);if(!q)return color;[r,g,b]=q[1].split(/[ ,\/]+/).map(Number)}
+ let r,g,b,a=''
+ const hex=/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.exec(color)
+ if(hex){
+  const value=hex[1].length<6?[...hex[1]].map(x=>x+x).join(''):hex[1]
+  ;[r,g,b]=[0,2,4].map(i=>parseInt(value.slice(i,i+2),16))
+  a=value.slice(6)
+ }else{
+  const rgb=/^rgba?\(([^)]+)\)$/.exec(color)
+  if(!rgb)return color
+  const parts=rgb[1].trim().split(/[ ,/]+/)
+  if(parts.length!==3&&parts.length!==4)return color
+  ;[r,g,b]=parts.slice(0,3).map(Number)
+  if(![r,g,b].every(n=>Number.isFinite(n)&&n>=0&&n<=255))return color
+  if(parts.length===4){
+   const opacity=parts[3],alpha=opacity.endsWith('%')?Number(opacity.slice(0,-1))/100:Number(opacity)
+   if(!Number.isFinite(alpha))return color
+   a=Math.round(Math.min(1,Math.max(0,alpha))*255).toString(16).padStart(2,'0')
+  }
+ }
  const mx=Math.max(r,g,b)/255,mn=Math.min(r,g,b)/255,l=(mx+mn)/2,d=mx-mn,sat=d===0?0:d/(1-Math.abs(2*l-1))
  let h=0;if(d){const R=r/255,G=g/255,B=b/255;h=mx===R?((G-B)/d)%6:mx===G?(B-R)/d+2:(R-G)/d+4;h=(h*60+360)%360}
  const neutral=sat<.3||l>.97||l<.03

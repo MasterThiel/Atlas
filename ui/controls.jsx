@@ -17,7 +17,12 @@ export function useAppearance(page){
  const raw=settings[page]||settings.default||'paper'
  // Tactical keeps Normal's behaviour (layout, drawing, icons); only the theme flag differs.
  const tactical=raw==='tactical'
- useLayoutEffect(()=>{if(tactical)document.documentElement.dataset.theme='tactical';else delete document.documentElement.dataset.theme;window.dispatchEvent(new Event('atlas-theme'));window.chrome?.webview?.postMessage(tactical?'atlas:theme-dark':'atlas:theme-light')},[tactical])
+ useLayoutEffect(()=>{
+  if(tactical)document.documentElement.dataset.theme='tactical'
+  else delete document.documentElement.dataset.theme
+  window.dispatchEvent(new Event('atlas-theme'))
+  window.chrome?.webview?.postMessage?.(tactical?'atlas:theme-dark':'atlas:theme-light')
+ },[tactical])
  return {mode:tactical?'plain':raw,settings,save}
 }
 // Top layer keeps the note stack and canvas transforms out of the stacking order.

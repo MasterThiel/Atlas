@@ -5,8 +5,12 @@ import React,{useEffect,useRef,useState} from 'react'
 // Panels, buttons and the sidebar stay solid above it. ~30 fps, paused when the window is hidden,
 // one still frame under prefers-reduced-motion.
 const mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t)
-const R=new Float32Array(65536)
-for(let i=0;i<R.length;i++){const s=Math.sin((i+1)*127.1+11.7)*43758.5453;R[i]=s-Math.floor(s)}
+let R
+function prepareNoise(){
+ if(R)return
+ R=new Float32Array(65536)
+  for(let i=0;i<R.length;i++){const s=Math.sin((i+1)*127.1+11.7)*43758.5453;R[i]=s-Math.floor(s)}
+}
 const vn=(x,y)=>{
  const xi=Math.floor(x),yi=Math.floor(y),u=sm(x-xi),v=sm(y-yi),q=(a,b)=>R[((b&255)<<8)+(a&255)]
  return mix(mix(q(xi,yi),q(xi+1,yi),u),mix(q(xi,yi+1),q(xi+1,yi+1),u),v)
@@ -22,7 +26,9 @@ export default function Topo(){
  },[])
  useEffect(()=>{
   if(!on)return
-  const cv=ref.current,g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches
+  prepareNoise()
+  const cv=ref.current,g=cv.getContext('2d'),motion=matchMedia('(prefers-reduced-motion:reduce)')
+  let still=motion.matches
   let W=0,H=0,raf=0,last=0,hs=0,hx=0,hy=0,F=new Float32Array(0),nx=0,ny=0,C=11
   const m={on:false,x:0,y:0}
   const size=()=>{
@@ -64,14 +70,23 @@ export default function Topo(){
     g.stroke()
    }
   }
-  const loop=t=>{raf=0;if(document.hidden)return;raf=requestAnimationFrame(loop);if(t-last<33)return;last=t;draw(t+9000)}
-  const start=()=>{if(!still&&!raf&&!document.hidden)raf=requestAnimationFrame(loop)}
+  const loop=t=>{raf=0;if(document.hidden||still)return;raf=requestAnimationFrame(loop);if(t-last<33)return;last=t;draw(t+9000)}
+  const start=()=>{
+   if(document.hidden){cancelAnimationFrame(raf);raf=0}
+   else if(!still&&!raf)raf=requestAnimationFrame(loop)
+  }
   const move=e=>{m.x=e.clientX;m.y=e.clientY;if(!m.on){hx=m.x;hy=m.y}m.on=e.pointerType!=='touch'}
   const leave=()=>{m.on=false}
+  const motionChanged=()=>{
+   still=motion.matches
+   if(still){cancelAnimationFrame(raf);raf=0;draw(4000)}
+   else start()
+  }
+  motion.addEventListener('change',motionChanged)
   size();start()
   addEventListener('resize',size);addEventListener('pointermove',move,{passive:true});document.addEventListener('pointerleave',leave)
   document.addEventListener('visibilitychange',start)
-  return ()=>{cancelAnimationFrame(raf);removeEventListener('resize',size);removeEventListener('pointermove',move);document.removeEventListener('pointerleave',leave);document.removeEventListener('visibilitychange',start)}
+  return ()=>{motion.removeEventListener('change',motionChanged);cancelAnimationFrame(raf);removeEventListener('resize',size);removeEventListener('pointermove',move);document.removeEventListener('pointerleave',leave);document.removeEventListener('visibilitychange',start)}
  },[on])
  return on?<canvas ref={ref} className="topoBackdrop" aria-hidden="true"/>:null
 }
