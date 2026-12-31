@@ -133,6 +133,7 @@ function attach(canvas){
 export function Board({ready,edit,plain}){
  const ref=useRef(),[api,set]=useState(null),[tool,choose]=useState('select'),[ink,Ink]=useState('#17263b'),[weight,Weight]=useState(2)
  useLayoutEffect(()=>{const a=attach(ref.current);ready(a);set(a);return ()=>a.dispose()},[])
+ useLayoutEffect(()=>{if(!api)return;const redraw=()=>api.updateScene({});window.addEventListener('atlas-theme',redraw);return ()=>window.removeEventListener('atlas-theme',redraw)},[api])
  useLayoutEffect(()=>{
   if(!api)return
   Object.assign(api,{edit,tool,ink,weight,plain})

@@ -49,12 +49,28 @@ function strokePath(c,e){
    c.moveTo(-n,-n*.43);c.lineTo(0,0);c.lineTo(-n,n*.43);c.stroke()
  }
 }
+// Tactical theme: the canvas draws with hard-coded ink, so remap it (light<->dark) when painting.
+const toneCache=new Map()
+function tone(color){
+ if(!color||color==='transparent'||document.documentElement.dataset.theme!=='tactical')return color
+ let out=toneCache.get(color);if(out)return out
+ let r,g,b,a='';const m=/^#([0-9a-f]{3,8})$/i.exec(color)
+ if(m){let v=m[1];if(v.length<6)v=[...v].map(x=>x+x).join('');r=parseInt(v.slice(0,2),16);g=parseInt(v.slice(2,4),16);b=parseInt(v.slice(4,6),16);a=v.slice(6,8)}
+ else{const q=/rgba?\(([^)]+)\)/.exec(color);if(!q)return color;[r,g,b]=q[1].split(/[ ,\/]+/).map(Number)}
+ const mx=Math.max(r,g,b)/255,mn=Math.min(r,g,b)/255,l=(mx+mn)/2,d=mx-mn,sat=d===0?0:d/(1-Math.abs(2*l-1))
+ let h=0;if(d){const R=r/255,G=g/255,B=b/255;h=mx===R?((G-B)/d)%6:mx===G?(B-R)/d+2:(R-G)/d+4;h=(h*60+360)%360}
+ const neutral=sat<.3||l>.97||l<.03
+ const nl=neutral?.045+.86*(1-l):Math.min(.78,Math.max(.3,1-l*.9)),ns=neutral?.1*(1-Math.abs(2*nl-1)):sat*.85,nh=neutral?214:h
+ const f=n=>{const k=(n+nh/30)%12,c=ns*Math.min(nl,1-nl);return Math.round(255*(nl-c*Math.max(-1,Math.min(k-3,9-k,1))))}
+ out='#'+[f(0),f(8),f(4)].map(x=>x.toString(16).padStart(2,'0')).join('')+a
+ toneCache.set(color,out);return out
+}
 function paint(c,e,box){
  const {type,x,y,width:w,height:h}=e
  c.save()
  if(e.angle){let cx=box[0]+box[2]/2,cy=box[1]+box[3]/2;c.translate(cx,cy);c.rotate(e.angle);c.translate(-cx,-cy)}
  c.translate(x,y)
- c.strokeStyle=e.strokeColor||'#1b2941';c.lineWidth=e.strokeWidth||1;c.globalAlpha=(e.opacity??100)/100
+ c.strokeStyle=tone(e.strokeColor||'#1b2941');c.lineWidth=e.strokeWidth||1;c.globalAlpha=(e.opacity??100)/100
  if(type==='text'){
    c.fillStyle=c.strokeStyle;c.font=font(e);c.textBaseline='alphabetic'
    c.textAlign=e.textAlign||'left'
@@ -68,7 +84,7 @@ function paint(c,e,box){
     if(type==='ellipse')c.ellipse(w/2,h/2,Math.abs(w/2),Math.abs(h/2),0,0,Math.PI*2)
     else if(type==='diamond'){c.moveTo(w/2,0);c.lineTo(w,h/2);c.lineTo(w/2,h);c.lineTo(0,h/2);c.closePath()}
     else c.roundRect(0,0,w,h,e.roundness?Math.min(11,Math.abs(h/5)):0)
-    if(e.backgroundColor&&e.backgroundColor!=='transparent'){c.fillStyle=e.backgroundColor;c.fill()}
+    if(e.backgroundColor&&e.backgroundColor!=='transparent'){c.fillStyle=tone(e.backgroundColor);c.fill()}
     c.stroke()
    }
  }
@@ -88,6 +104,6 @@ export function render(el,s,items,selected,editing){
    if(e===editing||e.id===s.inlineHidden||e.isDeleted)continue
    if(!e.angle&&((l+x+b)*z< -50||(t+y+k)*z< -50||(l+x)*z>w+50||(t+y)*z>h+50))continue
    paint(c,e,box)
-   if(selected.has(e.id)){c.save();c.strokeStyle='#207caa';c.lineWidth=1.4/z;c.setLineDash([5/z,3/z]);c.strokeRect(l-4,t-4,b+8,k+8);c.restore()}
+   if(selected.has(e.id)){c.save();c.strokeStyle=tone('#207caa');c.lineWidth=1.4/z;c.setLineDash([5/z,3/z]);c.strokeRect(l-4,t-4,b+8,k+8);c.restore()}
  }
 }

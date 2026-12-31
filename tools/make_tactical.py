@@ -7,34 +7,41 @@ import colorsys, pathlib, re, sys
 UI = pathlib.Path(__file__).resolve().parent.parent / "ui"
 SKIP = {"tactical.css", "tactical-auto.css"}
 SCOPE = "html[data-theme=tactical]"
-HUE, NEUTRAL_SAT = 214 / 360, 0.16          # cool steel-blue tint for neutrals
+HUE, NEUTRAL_SAT = 214 / 360, 0.10          # cool steel-blue tint for neutrals
 FLOOR, SPAN = 0.045, 0.86                   # darkest background / lightness range
 COLOR_PROPS = re.compile(r"^(color|background(-color|-image)?|background|border(-(top|right|bottom|left))?(-color)?|outline(-color)?|box-shadow|text-shadow|fill|stroke|caret-color|accent-color|column-rule|text-decoration(-color)?)$")
 NAMED = {"white": "#ffffff", "black": "#000000"}
 HEX = re.compile(r"#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b")
 RGB = re.compile(r"rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:\s*[,/]\s*([\d.%]+))?\s*\)")
 
-def remap(r, g, b):
+def remap(r, g, b, kind="fg"):
+    """kind: 'fg' = text/icon/border colours (always bright enough for black), 'bg' = fills (always dark)."""
     h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
-    if s < 0.30 or l > 0.97 or l < 0.03:      # neutrals -> steel-blue ramp, lightness flipped
+    if s < 0.30 or l > 0.97 or l < 0.03:      # neutrals -> cool grey ramp, lightness flipped
         nl = FLOOR + SPAN * (1 - l)
+        if kind == "fg": nl = max(nl, 0.16) if l > 0.6 else max(nl, 0.58)  # no dark text, ever
         ns = NEUTRAL_SAT * (1 - abs(2 * nl - 1))
         r2, g2, b2 = colorsys.hls_to_rgb(HUE, nl, ns)
-    else:                                     # status / accent colours keep their hue
-        nl = min(0.78, max(0.30, 1 - l * 0.9))
-        r2, g2, b2 = colorsys.hls_to_rgb(h, nl, s * 0.85)
+    elif kind == "bg":                         # tinted fills stay dark so light text sits on them
+        nl = min(0.30, 0.10 + 0.35 * (1 - l))
+        r2, g2, b2 = colorsys.hls_to_rgb(h, nl, min(s * 0.7, 0.55))
+    else:                                      # coloured text / icons / borders go bright
+        nl = max(0.62, min(0.80, 1 - l * 0.6))
+        r2, g2, b2 = colorsys.hls_to_rgb(h, nl, s * 0.8)
     return round(r2 * 255), round(g2 * 255), round(b2 * 255)
+
+KIND = ["fg"]
 
 def hex_sub(m):
     v = m.group(1)
     if len(v) in (3, 4): v = "".join(c * 2 for c in v)
     r, g, b = (int(v[i:i + 2], 16) for i in (0, 2, 4))
     a = v[6:8]
-    return "#%02x%02x%02x%s" % (*remap(r, g, b), a)
+    return "#%02x%02x%02x%s" % (*remap(r, g, b, KIND[0]), a)
 
 def rgb_sub(m):
     r, g, b = (round(float(m.group(i))) for i in (1, 2, 3))
-    nr, ng, nb = remap(r, g, b)
+    nr, ng, nb = remap(r, g, b, KIND[0])
     return f"rgba({nr},{ng},{nb},{m.group(4)})" if m.group(4) else f"rgb({nr},{ng},{nb})"
 
 def convert(value):
@@ -76,6 +83,7 @@ def rules(css, out):
             prop, val = d.split(":", 1)
             prop = prop.strip().lower()
             if COLOR_PROPS.match(prop) and re.search(r"#[0-9a-fA-F]{3}|rgb|\bwhite\b|\bblack\b", val):
+                KIND[0] = "bg" if prop.startswith("background") or prop == "box-shadow" else "fg"
                 keep.append(f"{prop}:{convert(val.strip())}")
         if keep:
             sels = ",".join(f"{SCOPE} {s.strip()}" for s in re.split(r",(?![^(]*\))", pre) if s.strip())
