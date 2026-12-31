@@ -1,0 +1,61 @@
+/* Tactical theme: hand-tuned layer on top of tactical-auto.css (generated palette remap).
+   Active when Settings > Appearance > Tactical is chosen (html[data-theme=tactical]).
+   Layout is untouched: only colour, type, borders and ornament. */
+html[data-theme=tactical]{
+  --t-bg:#090c10; --t-panel:#0e1319; --t-raised:#131a22; --t-line:#1f2a36; --t-line-hi:#2c3b4b;
+  --t-text:#c5d0db; --t-dim:#7a8a9b; --t-accent:#3bb4e6; --t-accent-dim:#3bb4e655; --t-warn:#e3a82b;
+  --t-ui:'Bahnschrift','Segoe UI',system-ui,sans-serif; --t-mono:'Cascadia Mono','Consolas',monospace;
+  color-scheme:dark;
+}
+html[data-theme=tactical],html[data-theme=tactical] body{background:var(--t-bg);color:var(--t-text)}
+html[data-theme=tactical] .shell{font-family:var(--t-ui);color:var(--t-text);background:var(--t-bg)}
+
+/* surfaces: blue-black field with a fine engineering grid instead of dots */
+html[data-theme=tactical] .shell.plain .workspace,
+html[data-theme=tactical] .shell.plain .workspace .surface{
+  background-color:var(--t-bg)!important;
+  background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px)!important;
+  background-size:32px 32px!important}
+html[data-theme=tactical] .shell.plain>nav{background:var(--t-panel)!important;border-right:1px solid var(--t-line-hi)!important}
+
+/* panels: hairline border, square corners, no soft shadow, corner brackets in accent */
+html[data-theme=tactical] .shell.plain :is(.workSheet,.passNote,.peek,article,.briefRows>div,.checkpoints,.papertext,section.recent,section.stats,section.bars){
+  background-color:var(--t-panel)!important;border:1px solid var(--t-line)!important;border-radius:2px!important;box-shadow:none!important;
+  background-image:
+    linear-gradient(var(--t-accent),var(--t-accent)),linear-gradient(var(--t-accent),var(--t-accent)),
+    linear-gradient(var(--t-accent),var(--t-accent)),linear-gradient(var(--t-accent),var(--t-accent)),
+    linear-gradient(var(--t-accent),var(--t-accent)),linear-gradient(var(--t-accent),var(--t-accent)),
+    linear-gradient(var(--t-accent),var(--t-accent)),linear-gradient(var(--t-accent),var(--t-accent))!important;
+  background-repeat:no-repeat!important;
+  background-size:10px 1px,1px 10px,10px 1px,1px 10px,10px 1px,1px 10px,10px 1px,1px 10px!important;
+  background-position:left top,left top,right top,right top,left bottom,left bottom,right bottom,right bottom!important}
+
+/* type: condensed DIN-style UI face, tracked caps for labels, mono for figures */
+html[data-theme=tactical] .shell.plain :is(h1,h2,h3,.logo,.pageTitle,.reportTitle p,.workSheet strong,.passNote strong){font-family:var(--t-ui)!important;letter-spacing:.04em;font-weight:600}
+html[data-theme=tactical] .shell.plain :is(h3,.reportTitle small,nav h4,.departmentList>span){text-transform:uppercase;letter-spacing:.09em}
+html[data-theme=tactical] .shell.plain :is(.workspace,nav) :is(p,span,small,b,i,li,button,label,td,th,strong,div){font-family:var(--t-ui)}
+html[data-theme=tactical] .shell.plain :is(b,.stats i,.bars b,time,code,kbd,.startRule){font-family:var(--t-mono)!important;font-variant-numeric:tabular-nums;letter-spacing:0}
+html[data-theme=tactical] .shell.plain .workspace :is(.peek p,.peek h3,.workSheet p,.journal p,.briefRows h3,.passNote strong,.passNote span,.papertext h3){font-family:var(--t-ui)!important}
+
+/* controls: square, outlined; accent on hover / current / focus */
+html[data-theme=tactical] .shell.plain :is(button,input,select,textarea){border-radius:2px!important}
+html[data-theme=tactical] .shell.plain :is(.filters button,.noteActions button,.reportTitle button,.markRead,.changeSummary,.commandTrigger,.pickerButton,.readScale){
+  background:var(--t-raised)!important;border:1px solid var(--t-line-hi)!important;box-shadow:none!important}
+html[data-theme=tactical] .shell.plain :is(button:hover,.filters button:hover){border-color:var(--t-accent)!important}
+html[data-theme=tactical] .shell.plain nav button.current{background:#3bb4e61a!important;border:1px solid var(--t-accent-dim)!important;box-shadow:inset 2px 0 0 var(--t-accent)!important;color:#e6f4fb!important}
+html[data-theme=tactical] :is(button,input,select,textarea,[tabindex]):focus-visible{outline:1px solid var(--t-accent)!important;outline-offset:1px}
+html[data-theme=tactical] ::selection{background:#3bb4e640}
+html[data-theme=tactical] *{scrollbar-color:var(--t-line-hi) var(--t-bg)}
+
+/* dialogs / settings sheet */
+html[data-theme=tactical] dialog.atlasSheet{background:var(--t-panel)!important;border:1px solid var(--t-line-hi)!important;border-radius:2px!important;box-shadow:0 0 0 1px #000,0 18px 48px #000a!important;color:var(--t-text)}
+html[data-theme=tactical] dialog.atlasSheet::backdrop{background:#000a}
+html[data-theme=tactical] .atlasSheet button[aria-pressed=true],html[data-theme=tactical] .atlasSheet button[aria-selected=true]{background:#3bb4e61f!important;color:#e6f4fb!important;box-shadow:inset 0 -2px 0 var(--t-accent)!important}
+
+/* startup splash */
+html[data-theme=tactical] #atlasStartup{background:var(--t-bg);color:var(--t-text)}
+
+/* top bar legibility */
+html[data-theme=tactical] .shell.plain :is(.pageTitle,.readScale,.readScale span,.readScale b,.commandTrigger,.commandTrigger kbd){color:var(--t-text)!important}
+html[data-theme=tactical] .shell.plain .pageTitle{font-family:var(--t-ui)!important;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+html[data-theme=tactical] .shell.plain .readScale b{font-family:var(--t-mono)!important}

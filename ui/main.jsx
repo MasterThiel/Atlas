@@ -43,6 +43,8 @@ import './notebook.css'
 import './controls.css'
 import './fit.css'
 import './motion.css'
+import './tactical-auto.css'
+import './tactical.css'
 import {useScale,ScaleBar} from './scale'
 function Detail({id,db,deleted,open,seq,close,diagram}){
 const brief=db[id], [record,remember]=state(null),[failure,fail]=state(false),[retry,again]=state(0)
