@@ -6,7 +6,7 @@ html[data-theme=tactical]{
   --t-bg:#030406; --t-panel:#0a0d11; --t-panel2:#101317; --t-hover:#151a20;
   --t-line:#1d2229; --t-line2:#2f343a; --t-line3:#4a5058;
   --t-text:#f4f6f8; --t-text2:#d6dbe1; --t-text3:#aab2bc;
-  --t-amber:#ffc46b; --t-amber-bg:#ffc46b14; --t-amber-hi:#ffc46b2b; --t-red:#ff3b3b; --t-blue:#4fa8d8;
+  --t-amber:#ffc46b; --t-amber-line:#ffc46b73; --t-amber-bg:#ffc46b14; --t-amber-hi:#ffc46b2b; --t-red:#ff3b3b; --t-blue:#4fa8d8;
   --t-ui:'Bahnschrift','Segoe UI',system-ui,sans-serif; --t-body:'Inter Variable','Segoe UI',system-ui,sans-serif; --t-mono:'Cascadia Mono',Consolas,monospace;
   color-scheme:dark;
 }
@@ -81,18 +81,18 @@ html[data-theme=tactical] :is(button,a,[tabindex]):focus-visible{outline:1px sol
 html[data-theme=tactical] .pill{--c:#868d96;background:transparent!important;color:var(--c)!important;border:1px solid var(--c)!important;border-radius:0!important;
   font:600 10.5px/1 var(--t-ui)!important;letter-spacing:.13em;text-transform:uppercase;padding:5px 8px!important}
 html[data-theme=tactical] .pill svg{color:var(--c)}
-html[data-theme=tactical] .pill.open{--c:#ffc46b}html[data-theme=tactical] .pill.waiting{--c:#8f9bb0}html[data-theme=tactical] .pill.active{--c:#5b8cff}
-html[data-theme=tactical] .pill.unfinished{--c:#6fb3b0}html[data-theme=tactical] .pill.testing{--c:#3fb6e8}html[data-theme=tactical] .pill.review{--c:#e08a2e}
-html[data-theme=tactical] .pill.human_review{--c:#b983e0}html[data-theme=tactical] .pill.blocked{--c:#ff4b4b}html[data-theme=tactical] .pill.done{--c:#38d39a}
-html[data-theme=tactical] .pill.dropped{--c:#6d747e}html[data-theme=tactical] .pill.replaced{--c:#8d93c4}html[data-theme=tactical] .pill.deferred{--c:#a98bd0}
+html[data-theme=tactical] .pill.open{--c:#cfa65a}html[data-theme=tactical] .pill.waiting{--c:#8493a8}html[data-theme=tactical] .pill.active{--c:#5b93d6}
+html[data-theme=tactical] .pill.unfinished{--c:#62a6ad}html[data-theme=tactical] .pill.testing{--c:#4aa8c4}html[data-theme=tactical] .pill.review{--c:#c48a45}
+html[data-theme=tactical] .pill.human_review{--c:#9b8bcc}html[data-theme=tactical] .pill.blocked{--c:#d0625a}html[data-theme=tactical] .pill.done{--c:#52ad86}
+html[data-theme=tactical] .pill.dropped{--c:#838c97}html[data-theme=tactical] .pill.replaced{--c:#8a92b8}html[data-theme=tactical] .pill.deferred{--c:#a095b8}
 html[data-theme=tactical] .stats button i{border-radius:0!important}
 
 /* ── panels: black, hairline, square; one small amber tick in the corner ─ */
 html[data-theme=tactical] .shell.plain :is(.workSheet,.passNote,.peek,article,.briefRows>div,.checkpoints,.papertext,section.recent,section.stats,section.bars,.studyRecord,.studyList,.studyEmpty,.notebook .row,.logBand,.ownerFeedback,.revisionPeek){
-  background:var(--t-panel)!important;border:1px solid var(--t-line)!important;border-radius:0!important;box-shadow:none!important;color:var(--t-text2)}
+  background:var(--t-panel)!important;border:1px solid var(--t-amber-line)!important;border-radius:0!important;box-shadow:none!important;color:var(--t-text2)}
 html[data-theme=tactical] .shell.plain :is(.workSheet,.passNote,section.recent,section.stats,section.bars,.studyRecord):before{display:none!important}
 html[data-theme=tactical] .shell.plain :is(.workSheet,.passNote,section.recent,section.stats,section.bars,.studyRecord){position:relative}
-html[data-theme=tactical] .shell.plain :is(.workSheet,article):hover{border-color:var(--t-line3)!important;background:var(--t-panel2)!important}
+html[data-theme=tactical] .shell.plain :is(.workSheet,article):hover{border-color:var(--t-amber)!important;background:var(--t-panel2)!important}
 html[data-theme=tactical] .shell.plain :is(.workSheet,.passNote,.peek,article):after{display:none!important}
 html[data-theme=tactical] .shell.plain .workSheet strong{color:var(--t-text);font-family:var(--t-ui)!important;letter-spacing:.06em;font-weight:500}
 html[data-theme=tactical] .shell.plain .workSheet .top code{color:var(--t-text3)}
@@ -102,7 +102,7 @@ html[data-theme=tactical] .shell.plain .bars i,html[data-theme=tactical] .shell.
 html[data-theme=tactical] .shell.plain hr,html[data-theme=tactical] .shell.plain :is(.dependencyRule,.startRule){border-color:var(--t-line)!important;background:var(--t-line)}
 
 /* task detail: dependency boxes, owner feedback */
-html[data-theme=tactical] .shell.plain .dependencyTitles>*{background:var(--t-panel)!important;border:1px solid var(--t-line2)!important;border-radius:0!important;box-shadow:none!important;color:var(--t-text)!important}
+html[data-theme=tactical] .shell.plain .dependencyTitles>*{background:var(--t-panel)!important;border:1px solid var(--t-amber-line)!important;border-radius:0!important;box-shadow:none!important;color:var(--t-text)!important}
 html[data-theme=tactical] .shell.plain .dependencyTitles>*:first-child,html[data-theme=tactical] .shell.plain .dependencyFamily.current{background:var(--t-amber-bg)!important;border-color:var(--t-amber)!important}
 html[data-theme=tactical] .shell.plain .dependencyTitles *{color:var(--t-text)!important}
 html[data-theme=tactical] .shell.plain .dependencyTitles small{color:var(--t-text3)!important}
@@ -145,12 +145,12 @@ html[data-theme=tactical] .shell.plain>nav label{color:var(--t-text2)!important;
 /* whiteboard tags + status key: pastel chips are inverted into dark tinted chips (hue kept) */
 html[data-theme=tactical] .shell.plain .tagInk{color:#12161c!important;filter:invert(1) hue-rotate(180deg) saturate(1.1);border-radius:0!important;border:1px solid #0003;font:600 11px/1 var(--t-ui)!important;letter-spacing:.08em;text-transform:uppercase}
 html[data-theme=tactical] .shell.plain .keyStrip svg{--c:#8f9bb0;filter:none!important;background:transparent!important;color:var(--c)!important;border:1px solid var(--c);border-radius:0!important;padding:2px;box-sizing:content-box}
-html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(1) svg{--c:#ffc46b}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(2) svg{--c:#a9b5c8}
-html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(3) svg{--c:#6f9cff}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(4) svg{--c:#7fd0cc}
-html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(5) svg{--c:#4fc3f7}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(6) svg{--c:#f09a3e}
-html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(7) svg{--c:#c99bf2}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(8) svg{--c:#ff6b5b}
-html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(9) svg{--c:#4ae0aa}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(10) svg{--c:#98a1ad}
-html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(11) svg{--c:#a3a9d8}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(12) svg{--c:#bda3e0}
+html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(1) svg{--c:#cfa65a}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(2) svg{--c:#8493a8}
+html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(3) svg{--c:#5b93d6}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(4) svg{--c:#62a6ad}
+html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(5) svg{--c:#4aa8c4}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(6) svg{--c:#c48a45}
+html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(7) svg{--c:#9b8bcc}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(8) svg{--c:#d0625a}
+html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(9) svg{--c:#52ad86}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(10) svg{--c:#838c97}
+html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(11) svg{--c:#8a92b8}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(12) svg{--c:#a095b8}
 html[data-theme=tactical] .shell.plain .keyStrip b{color:var(--t-text)!important;font:600 10.5px/1 var(--t-ui)!important;letter-spacing:.1em;text-transform:uppercase}
 
 /* quiet inline actions */
@@ -194,3 +194,9 @@ html[data-theme=tactical] .shell.plain .workspace :is(small,.crumb,time,code,.by
 html[data-theme=tactical] .shell.plain .workspace button svg{color:inherit}
 html[data-theme=tactical] .shell.plain :is(.logo,nav button.current) svg{color:var(--t-amber)}
 html[data-theme=tactical] .shell.plain .mapbar svg,html[data-theme=tactical] .shell.plain .drawingKit svg{color:var(--t-text)!important}
+
+/* quieter, more instrument-like status swatches */
+html[data-theme=tactical] .shell.plain .stats button i{width:9px!important;height:9px!important}
+html[data-theme=tactical] .shell.plain .bars i{opacity:.95}
+html[data-theme=tactical] .shell.plain .atlasSheet :is(.settingsDefault,.settingsOverrides){border:1px solid var(--t-amber-line)!important;border-radius:0!important}
+html[data-theme=tactical] .atlasSheet :is(.settingsDefault,.settingsOverrides){border:1px solid var(--t-amber-line)!important;border-radius:0!important}

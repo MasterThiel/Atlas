@@ -4,7 +4,7 @@ import {TriangleAlert,Check,Zap,OctagonMinus,CalendarClock,ClipboardCheck,Hourgl
 import React from 'react'
 import {Boxes,MountainSnow,ArchiveRestore,MapPin,PackageCheck,Gamepad2,FolderGit2,CornerDownRight,ArrowRight,ChevronRight,FileBox,Route,Footprints,Car,MapPinned,Flag,DoorOpen,CloudSun,VectorSquare,Waypoints,Users,ChartSpline,Files,ShieldCheck,DatabaseBackup,Layers3} from 'lucide-react'
 // Tactical theme: bright status inks that read on black (keys are the standard inks above).
-const tacticalInk={'#ebeff4':'#161b21','#f6c659':'#ffc46b','#a2b3ce':'#8f9bb0','#4c64ed':'#5b8cff','#8bb8b9':'#6fb3b0','#418ba8':'#3fb6e8','#a8680d':'#e08a2e','#9042b5':'#b983e0','#db583c':'#ff4b4b','#158667':'#38d39a','#93959c':'#6d747e','#777fa8':'#8d93c4','#a988c7':'#a98bd0'}
+const tacticalInk={'#ebeff4':'#141a21','#f6c659':'#cfa65a','#a2b3ce':'#8493a8','#4c64ed':'#5b93d6','#8bb8b9':'#62a6ad','#418ba8':'#4aa8c4','#a8680d':'#c48a45','#9042b5':'#9b8bcc','#db583c':'#d0625a','#158667':'#52ad86','#93959c':'#838c97','#777fa8':'#8a92b8','#a988c7':'#a095b8'}
 export const ink=c=>document.documentElement.dataset.theme==='tactical'?tacticalInk[c]||c:c
 export const areas={}
 // Shared labels, colors and symbols for every task view.
@@ -51,8 +51,8 @@ return <section className="bars"><h3>Work by department</h3>{a.map(k=>{let arr=t
 // Wobble only the radii. Angular spans and bar lengths still encode the counts.
 function Ring({rows}){
  if(React.useContext(Appearance)==='plain')return <svg aria-hidden="true" viewBox="0 0 120 120" fill="none">
- <circle cx="60" cy="60" r="47" stroke={ink('#ebeff4')} strokeWidth="15"/>
- {rows.filter(r=>r.n).map(r=><circle key={r.k} cx="60" cy="60" r="47" transform="rotate(-90 60 60)" pathLength="100" stroke={r.color} strokeWidth="15" strokeDasharray={(r.end-r.s)+' 100'} strokeDashoffset={-r.s}/>)}
+ <circle cx="60" cy="60" r="47" stroke={ink('#ebeff4')} strokeWidth={document.documentElement.dataset.theme==='tactical'?11:15}/>
+ {rows.filter(r=>r.n).map(r=><circle key={r.k} cx="60" cy="60" r="47" transform="rotate(-90 60 60)" pathLength="100" stroke={r.color} strokeWidth={document.documentElement.dataset.theme==='tactical'?11:15} strokeDasharray={(r.end-r.s)+' 100'} strokeDashoffset={-r.s}/>)}
  </svg>
  const point=(turn,r)=>{
    const a=turn*Math.PI*2/100
