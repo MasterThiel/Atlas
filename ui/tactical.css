@@ -5,7 +5,7 @@
 html[data-theme=tactical]{
   --t-bg:#030406; --t-panel:#0a0d11; --t-panel2:#101317; --t-hover:#151a20;
   --t-line:#1d2229; --t-line2:#2f343a; --t-line3:#4a5058;
-  --t-text:#f1f3f5; --t-text2:#c3c9d0; --t-text3:#868d96;
+  --t-text:#f4f6f8; --t-text2:#d6dbe1; --t-text3:#aab2bc;
   --t-amber:#ffc46b; --t-amber-bg:#ffc46b14; --t-amber-hi:#ffc46b2b; --t-red:#ff3b3b; --t-blue:#4fa8d8;
   --t-ui:'Bahnschrift','Segoe UI',system-ui,sans-serif; --t-body:'Inter Variable','Segoe UI',system-ui,sans-serif; --t-mono:'Cascadia Mono',Consolas,monospace;
   color-scheme:dark;
@@ -39,7 +39,7 @@ html[data-theme=tactical] .shell.plain>nav .logo{text-transform:uppercase;letter
 html[data-theme=tactical] .shell.plain>nav button{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
   color:var(--t-text3)!important;font:600 11px/1 var(--t-ui)!important;letter-spacing:.16em;text-transform:uppercase}
 html[data-theme=tactical] .shell.plain>nav button *{font:inherit!important;letter-spacing:inherit}
-html[data-theme=tactical] .shell.plain>nav button svg{color:var(--t-text3);stroke-width:1.5}
+html[data-theme=tactical] .shell.plain>nav button svg{color:var(--t-text2);stroke-width:1.6}
 html[data-theme=tactical] .shell.plain>nav button:hover{color:var(--t-text)!important;background:var(--t-hover)!important}
 html[data-theme=tactical] .shell.plain>nav button:hover svg{color:var(--t-text)}
 html[data-theme=tactical] .shell.plain>nav button.current{color:var(--t-text)!important;background:#ffffff0d!important}
@@ -54,7 +54,7 @@ html[data-theme=tactical] .shell.plain .workspace>header{background:transparent!
 html[data-theme=tactical] .shell.plain .workspace>header .pageTitle{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-family:var(--t-ui)!important;color:var(--t-text)!important}
 html[data-theme=tactical] .shell.plain .workspace>header button{background:transparent!important;border:1px solid transparent!important;border-radius:0!important;color:var(--t-text2)!important;box-shadow:none!important}
 html[data-theme=tactical] .shell.plain .workspace>header button:not(:disabled):hover{border-color:var(--t-line3)!important;color:var(--t-text)!important}
-html[data-theme=tactical] .shell.plain .workspace>header button:disabled{opacity:.3}
+html[data-theme=tactical] .shell.plain .workspace>header button:disabled{opacity:.5}
 html[data-theme=tactical] .shell.plain .workspace>header :is(.commandTrigger,.readScale){border:1px solid var(--t-line2)!important;background:var(--t-panel)!important;border-radius:0!important}
 html[data-theme=tactical] .shell.plain .workspace>header .readScale button{border:0!important}
 html[data-theme=tactical] .shell.plain .readScale b{color:var(--t-text)!important;font-size:11px}
@@ -144,7 +144,13 @@ html[data-theme=tactical] .shell.plain>nav label{color:var(--t-text2)!important;
 
 /* whiteboard tags + status key: pastel chips are inverted into dark tinted chips (hue kept) */
 html[data-theme=tactical] .shell.plain .tagInk{color:#12161c!important;filter:invert(1) hue-rotate(180deg) saturate(1.1);border-radius:0!important;border:1px solid #0003;font:600 11px/1 var(--t-ui)!important;letter-spacing:.08em;text-transform:uppercase}
-html[data-theme=tactical] .shell.plain .keyStrip svg{filter:invert(1) hue-rotate(180deg) saturate(1.1);border-radius:0!important}
+html[data-theme=tactical] .shell.plain .keyStrip svg{--c:#8f9bb0;filter:none!important;background:transparent!important;color:var(--c)!important;border:1px solid var(--c);border-radius:0!important;padding:2px;box-sizing:content-box}
+html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(1) svg{--c:#ffc46b}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(2) svg{--c:#a9b5c8}
+html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(3) svg{--c:#6f9cff}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(4) svg{--c:#7fd0cc}
+html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(5) svg{--c:#4fc3f7}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(6) svg{--c:#f09a3e}
+html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(7) svg{--c:#c99bf2}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(8) svg{--c:#ff6b5b}
+html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(9) svg{--c:#4ae0aa}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(10) svg{--c:#98a1ad}
+html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(11) svg{--c:#a3a9d8}html[data-theme=tactical] .shell.plain .keyStrip span:nth-child(12) svg{--c:#bda3e0}
 html[data-theme=tactical] .shell.plain .keyStrip b{color:var(--t-text)!important;font:600 10.5px/1 var(--t-ui)!important;letter-spacing:.1em;text-transform:uppercase}
 
 /* quiet inline actions */
@@ -181,3 +187,10 @@ html[data-theme=tactical] .shell.plain .workspace>header .readScale button:hover
 html[data-theme=tactical] .topoBackdrop{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 /* page containers are see-through so the backdrop shows; cards/panels inside them stay solid */
 html[data-theme=tactical] .shell.plain .workspace main{background:transparent!important}
+
+/* brighter secondary text and icons everywhere (nothing should read as dimmed) */
+html[data-theme=tactical] .shell.plain :is(.workspace,nav) svg{opacity:1}
+html[data-theme=tactical] .shell.plain .workspace :is(small,.crumb,time,code,.byline,.sessionMeta,.notificationMeta){color:var(--t-text2)!important}
+html[data-theme=tactical] .shell.plain .workspace button svg{color:inherit}
+html[data-theme=tactical] .shell.plain :is(.logo,nav button.current) svg{color:var(--t-amber)}
+html[data-theme=tactical] .shell.plain .mapbar svg,html[data-theme=tactical] .shell.plain .drawingKit svg{color:var(--t-text)!important}
